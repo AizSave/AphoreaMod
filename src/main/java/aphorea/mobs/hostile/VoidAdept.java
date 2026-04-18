@@ -201,7 +201,7 @@ public class VoidAdept extends HostileMob {
         HumanDrawOptions humanDrawOptions = (new HumanDrawOptions(level, texture)).sprite(sprite).dir(dir).mask(swimMask).light(light);
         float animProgress = this.getAttackAnimProgress();
         if (this.isAttacking) {
-            ItemAttackDrawOptions attackOptions = getItemAttackDrawOptions(dir, light);
+            ItemAttackDrawOptions attackOptions = ItemAttackDrawOptions.start(dir).itemSprite(texture.body, 0, 9, 32).itemRotatePoint(3, 3).itemEnd().armSprite(texture.body, 0, 8, 32);
             humanDrawOptions.attackAnim(attackOptions, animProgress);
         }
 
@@ -212,10 +212,6 @@ public class VoidAdept extends HostileMob {
             }
         });
         this.addShadowDrawables(tileList, level, x, y, light, camera);
-    }
-
-    private static ItemAttackDrawOptions getItemAttackDrawOptions(int dir, GameLight light) {
-        return ItemAttackDrawOptions.start(dir).itemSprite(texture.body, 0, 9, 32).itemRotatePoint(3, 3).itemEnd().armSprite(texture.body, 0, 8, 32).light(light);
     }
 
     @Override

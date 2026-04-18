@@ -27,8 +27,8 @@ public class GreatswordDashLevelEvent extends MobDashLevelEvent {
     public GreatswordDashLevelEvent() {
     }
 
-    public GreatswordDashLevelEvent(ItemAttackerMob attackerMob, InventoryItem item, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage) {
-        super(attackerMob, seed, dirX, dirY, distance, animTime, damage);
+    public GreatswordDashLevelEvent(ItemAttackerMob attackerMob, InventoryItem item, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage, float resilienceGain) {
+        super(attackerMob, seed, dirX, dirY, distance, animTime, damage, resilienceGain);
         this.attackerMob = attackerMob;
         this.item = item;
         this.seed = seed;

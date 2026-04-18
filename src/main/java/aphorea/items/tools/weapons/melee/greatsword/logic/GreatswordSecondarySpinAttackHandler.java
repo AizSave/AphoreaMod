@@ -42,8 +42,8 @@ public class GreatswordSecondarySpinAttackHandler<T extends AphGreatswordSeconda
     protected HudDrawElement hudDrawElement;
 
 
-    public GreatswordSecondarySpinAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, T toolItem, int chargeTime, Color particleColors, int seed) {
-        super(attackerMob, slot, 20);
+    public GreatswordSecondarySpinAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, T toolItem, int chargeTime, Color particleColors, int seed, int startTargetX, int startTargetY) {
+        super(attackerMob, slot, 20, startTargetX, startTargetY);
         this.item = item;
         this.toolItem = toolItem;
         this.chargeTime = chargeTime;
@@ -154,7 +154,7 @@ public class GreatswordSecondarySpinAttackHandler<T extends AphGreatswordSeconda
             this.attackerMob.showAttackAndSendAttacker(attackItem, this.lastX, this.lastY, 0, this.seed);
             Point2D.Float dir = GameMath.normalize((float) this.lastX - this.attackerMob.x, (float) this.lastY - this.attackerMob.y);
             chargePercent = Math.min(chargePercent, 1.0F);
-            GreatswordDashLevelEvent event = new GreatswordDashLevelEvent(this.attackerMob, attackItem, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.toolItem.getAttackDamage(this.item));
+            GreatswordDashLevelEvent event = new GreatswordDashLevelEvent(this.attackerMob, attackItem, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.toolItem.getAttackDamage(this.item), this.toolItem.getResilienceGain(this.item));
             this.attackerMob.addAndSendAttackerLevelEvent(event);
             this.attackerMob.buffManager.addBuff(new ActiveBuff(AphBuffs.SPIN_ATTACK_COOLDOWN, this.attackerMob, 3.0F, null), this.attackerMob.isServer());
         }

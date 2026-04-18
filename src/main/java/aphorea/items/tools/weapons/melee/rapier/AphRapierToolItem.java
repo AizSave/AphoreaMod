@@ -91,7 +91,7 @@ public class AphRapierToolItem extends AphSpearToolItem {
 
             int animTime = (int) ((float) this.getDashAnimTime(item, attackerMob));
             mapContent.setBoolean("charging", true);
-            attackerMob.startAttackHandler((new RapierDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed)));
+            attackerMob.startAttackHandler((new RapierDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed, x, y)));
 
             return item;
         } else {

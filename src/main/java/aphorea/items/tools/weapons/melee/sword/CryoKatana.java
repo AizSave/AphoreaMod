@@ -5,7 +5,7 @@ import aphorea.utils.AphColors;
 import necesse.engine.registries.BuffRegistry;
 import necesse.engine.util.GameMath;
 import necesse.engine.util.GameRandom;
-import necesse.entity.levelEvent.SwordCleanSliceAttackEvent;
+import necesse.entity.levelEvent.SwordCleanSliceAttackMobEvent;
 import necesse.entity.levelEvent.mobAbilityLevelEvent.ToolItemMobAbilityEvent;
 import necesse.entity.mobs.AttackAnimMob;
 import necesse.entity.mobs.Mob;
@@ -15,6 +15,7 @@ import necesse.entity.trails.TrailVector;
 import necesse.gfx.GameResources;
 import necesse.gfx.gameTexture.GameSprite;
 import necesse.inventory.InventoryItem;
+import necesse.inventory.item.toolItem.swordToolItem.KatanaToolItem;
 import necesse.level.maps.Level;
 
 import java.awt.geom.Point2D;
@@ -42,7 +43,7 @@ public class CryoKatana extends AphKatanaToolITem {
 
     @Override
     public void showKatanaAttack(Level level, final AttackAnimMob mob, final int seed, final InventoryItem item) {
-        level.entityManager.events.addHidden(new SwordCleanSliceAttackEvent(mob, seed, 12, this) {
+        level.entityManager.events.addHidden(new SwordCleanSliceAttackMobEvent(mob, seed, 12) {
             Trail[] trails = null;
 
             public void tick(float angle, float currentAttackProgress) {

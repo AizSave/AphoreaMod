@@ -32,8 +32,8 @@ public class RapierDashAttackHandler extends MousePositionAttackHandler {
     public boolean endedByInteract;
     protected HudDrawElement hudDrawElement;
 
-    public RapierDashAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphRapierToolItem rapierItem, int chargeTime, Color particleColors, int seed) {
-        super(attackerMob, slot, 20);
+    public RapierDashAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphRapierToolItem rapierItem, int chargeTime, Color particleColors, int seed, int startTargetX, int startTargetY) {
+        super(attackerMob, slot, 20, startTargetX, startTargetY);
         this.item = item;
         this.rapierItem = rapierItem;
         this.chargeTime = chargeTime;
@@ -126,7 +126,7 @@ public class RapierDashAttackHandler extends MousePositionAttackHandler {
             this.attackerMob.showAttackAndSendAttacker(attackItem, this.lastX, this.lastY, 0, this.seed);
             Point2D.Float dir = GameMath.normalize((float) this.lastX - this.attackerMob.x, (float) this.lastY - this.attackerMob.y);
             chargePercent = Math.min(chargePercent, 1.0F);
-            LevelEvent event = new RapierDashLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.rapierItem.getAttackDamage(this.item).modDamage(rapierItem.getDashDamageMultiplier(item)));
+            LevelEvent event = new RapierDashLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.rapierItem.getAttackDamage(this.item).modDamage(rapierItem.getDashDamageMultiplier(item)), this.rapierItem.getResilienceGain(item));
             this.attackerMob.addAndSendAttackerLevelEvent(event);
         }
 

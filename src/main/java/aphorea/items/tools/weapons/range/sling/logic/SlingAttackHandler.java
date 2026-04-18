@@ -57,8 +57,8 @@ public class SlingAttackHandler extends MousePositionAttackHandler {
     }
 
 
-    public SlingAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSlingToolItem toolItem, int chargeTime, int seed) {
-        super(attackerMob, slot, 20);
+    public SlingAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSlingToolItem toolItem, int chargeTime, int seed, int startTargetX, int startTargetY) {
+        super(attackerMob, slot, 20, startTargetX, startTargetY);
         this.item = item;
         this.toolItem = toolItem;
         this.chargeTime = chargeTime;

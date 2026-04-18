@@ -30,8 +30,8 @@ public class SaberGunAttackHandler extends MousePositionAttackHandler {
     public int seed;
     public boolean endedByInteract;
 
-    public SaberGunAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberGunToolItem toolItem, int chargeTime, int seed) {
-        super(attackerMob, slot, 20);
+    public SaberGunAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberGunToolItem toolItem, int chargeTime, int seed, int startTargetX, int startTargetY) {
+        super(attackerMob, slot, 20, startTargetX, startTargetY);
         this.item = item;
         this.toolItem = toolItem;
         this.chargeTime = chargeTime;

@@ -167,9 +167,9 @@ public class SaberGunDashAttackHandler extends MousePositionAttackHandler {
             GameDamage baseDamage = this.saberItem.getAttackDamage(this.item);
             GameDamage damage = new GameDamage(DamageTypeRegistry.MELEE, baseDamage.damage * saberItem.getDashDamageMultiplier(item), baseDamage.armorPen, baseDamage.baseCritChance, baseDamage.playerDamageMultiplier, baseDamage.finalDamageMultiplier);
             if (attackerMob.buffManager.hasBuff("ninjascarf") && !attackerMob.getLevel().isTrialRoom) {
-                event = new SaberJumpLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), damage);
+                event = new SaberJumpLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), damage, this.saberItem.getResilienceGain(this.item));
             } else {
-                event = new SaberDashLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), damage);
+                event = new SaberDashLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), damage, this.saberItem.getResilienceGain(this.item));
             }
             this.attackerMob.addAndSendAttackerLevelEvent(event);
             this.attackerMob.buffManager.addBuff(new ActiveBuff(AphBuffs.SABER_DASH_COOLDOWN, this.attackerMob, 3.0F, null), this.attackerMob.isServer());

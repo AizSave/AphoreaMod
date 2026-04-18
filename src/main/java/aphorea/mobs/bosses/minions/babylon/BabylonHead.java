@@ -6,6 +6,7 @@ import necesse.engine.modifiers.ModifierValue;
 import necesse.engine.network.PacketReader;
 import necesse.engine.network.PacketWriter;
 import necesse.engine.network.client.Client;
+import necesse.engine.network.server.ServerClient;
 import necesse.engine.registries.BuffRegistry;
 import necesse.engine.registries.MusicRegistry;
 import necesse.engine.sound.SoundEffect;
@@ -104,7 +105,8 @@ public class BabylonHead extends BossWormMobHead<BabylonBody, BabylonHead> {
     protected void playMoveSound() {
     }
 
-    public GameDamage getCollisionDamage(Mob target) {
+    @Override
+    public GameDamage getCollisionDamage(Mob target, boolean fromPacket, ServerClient packetSubmitter) {
         return headCollisionDamage;
     }
 
@@ -172,8 +174,8 @@ public class BabylonHead extends BossWormMobHead<BabylonBody, BabylonHead> {
             int drawX = camera.getDrawX(this.x) - 112;
             int drawY = camera.getDrawY(this.y);
             float headAngle = GameMath.fixAngle(GameMath.getAngle(new Point2D.Float(this.dx, this.dy)));
-            final MobDrawable headDrawable = WormMobHead.getAngledDrawable(new GameSprite(texture, 0, 0, 224), null, light.minLevelCopy(100.0F), (int) this.height, headAngle, drawX, drawY, 130);
-            MobDrawable headDrawableShadow = WormMobHead.getAngledDrawable(new GameSprite(texture_shadow, 0, 0, 224), null, light, (int) this.height, headAngle, drawX, drawY + 40, 130);
+            final MobDrawable headDrawable = WormMobHead.getAngledDrawable(this, new GameSprite(texture, 0, 0, 224), null, light.minLevelCopy(100.0F), (int) this.height, headAngle, drawX, drawY, 130, perspective);
+            MobDrawable headDrawableShadow = WormMobHead.getAngledDrawable(this, new GameSprite(texture_shadow, 0, 0, 224), null, light, (int) this.height, headAngle, drawX, drawY + 40, 130, perspective);
             new ComputedObjectValue<>(null, () -> 0.0);
             ComputedObjectValue<GameLinkedList<WormMoveLine>.Element, Double> shoulderLine = WormMobHead.moveDistance(this.moveLines.getFirstElement(), 70.0);
             final MobDrawable shoulderDrawable;
@@ -185,8 +187,8 @@ public class BabylonHead extends BossWormMobHead<BabylonBody, BabylonHead> {
                 int shoulderDrawY = camera.getDrawY((float) shoulderPos.y);
                 float shoulderHeight = this.getWaveHeight(shoulderLine.object.object.movedDist + shoulderLine.get().floatValue());
                 float shoulderAngle = GameMath.fixAngle((float) GameMath.getAngle(new Point2D.Double((double) this.x - shoulderPos.x, (double) (this.y - this.height) - (shoulderPos.y - (double) shoulderHeight))));
-                shoulderDrawable = WormMobHead.getAngledDrawable(new GameSprite(texture, 0, 1, 224), null, shoulderLight.minLevelCopy(100.0F), (int) shoulderHeight, shoulderAngle, shoulderDrawX, shoulderDrawY, 130);
-                shoulderDrawableShadow = WormMobHead.getAngledDrawable(new GameSprite(texture_shadow, 0, 1, 224), null, shoulderLight, (int) shoulderHeight, shoulderAngle, shoulderDrawX, shoulderDrawY + 40, 130);
+                shoulderDrawable = WormMobHead.getAngledDrawable(this, new GameSprite(texture, 0, 1, 224), null, shoulderLight.minLevelCopy(100.0F), (int) shoulderHeight, shoulderAngle, shoulderDrawX, shoulderDrawY, 130, perspective);
+                shoulderDrawableShadow = WormMobHead.getAngledDrawable(this, new GameSprite(texture_shadow, 0, 1, 224), null, shoulderLight, (int) shoulderHeight, shoulderAngle, shoulderDrawX, shoulderDrawY + 40, 130, perspective);
             } else {
                 shoulderDrawable = null;
                 shoulderDrawableShadow = null;

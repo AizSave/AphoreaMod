@@ -70,7 +70,7 @@ abstract public class AphGreatswordSecondarySpinToolItem extends AphGreatswordTo
         if (!attackerMob.isPlayer && this.canDash(attackerMob)) {
             mapContent.setBoolean("chargeUp", true);
             secondaryAttack = true;
-            attackerMob.startAttackHandler((new GreatswordSecondarySpinAttackHandler<>(attackerMob, slot, item, this, 1000, spinAttackColor, seed)));
+            attackerMob.startAttackHandler((new GreatswordSecondarySpinAttackHandler<>(attackerMob, slot, item, this, 1000, spinAttackColor, seed, x, y)));
         } else {
             item.getGndData().setBoolean("chargeUp", false);
             secondaryAttack = false;
@@ -104,7 +104,7 @@ abstract public class AphGreatswordSecondarySpinToolItem extends AphGreatswordTo
     public InventoryItem onLevelInteract(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int seed, GNDItemMap mapContent) {
         mapContent.setBoolean("chargeUp", true);
         secondaryAttack = true;
-        attackerMob.startAttackHandler((new GreatswordSecondarySpinAttackHandler<>(attackerMob, slot, item, this, 2000, spinAttackColor, seed)).startFromInteract());
+        attackerMob.startAttackHandler((new GreatswordSecondarySpinAttackHandler<>(attackerMob, slot, item, this, 2000, spinAttackColor, seed, x, y)).startFromInteract());
         return item;
     }
 

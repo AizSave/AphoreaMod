@@ -74,11 +74,11 @@ public class CrimsonKora extends AphSaberToolItem {
 
     @Override
     public InventoryItem onAttack(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int animAttack, int seed, GNDItemMap mapContent) {
-        int animTime = this.getChargeAnimTime(item, attackerMob);
+        int animTime = this.getChargeAnimTime(item);
         item.getGndData().setBoolean("charging", false);
         item.getGndData().setFloat("modifyDamage", 1F);
         item.getGndData().setBoolean("doDash", false);
-        attackerMob.startAttackHandler((new CrimsonKoraAttackHandler(attackerMob, slot, item, this, animTime, false, seed)));
+        attackerMob.startAttackHandler((new CrimsonKoraAttackHandler(attackerMob, slot, item, this, animTime, false, seed, x, y)));
         return item;
 
     }
@@ -101,11 +101,11 @@ public class CrimsonKora extends AphSaberToolItem {
 
     @Override
     public InventoryItem onLevelInteract(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int seed, GNDItemMap mapContent) {
-        int animTime = this.getChargeAnimTime(item, attackerMob) * 2;
+        int animTime = this.getChargeAnimTime(item) * 2;
         item.getGndData().setBoolean("charging", false);
         item.getGndData().setFloat("modifyDamage", 2F);
         item.getGndData().setBoolean("doDash", true);
-        attackerMob.startAttackHandler((new CrimsonKoraAttackHandler(attackerMob, slot, item, this, animTime, false, seed)).startFromInteract());
+        attackerMob.startAttackHandler((new CrimsonKoraAttackHandler(attackerMob, slot, item, this, animTime, false, seed, x, y)).startFromInteract());
         return item;
     }
 
@@ -130,8 +130,8 @@ public class CrimsonKora extends AphSaberToolItem {
     public static class CrimsonKoraAttackHandler extends SaberAttackHandler {
         ParticleTypeSwitcher spinningTypeSwitcher;
 
-        public CrimsonKoraAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberToolItem toolItem, int chargeTime, boolean isAuto, int seed) {
-            super(attackerMob, slot, item, toolItem, chargeTime, isAuto, seed);
+        public CrimsonKoraAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberToolItem toolItem, int chargeTime, boolean isAuto, int seed, int startTargetX, int startTargetY) {
+            super(attackerMob, slot, item, toolItem, chargeTime, isAuto, seed, startTargetX, startTargetY);
             this.spinningTypeSwitcher = new ParticleTypeSwitcher(Particle.GType.COSMETIC);
         }
 

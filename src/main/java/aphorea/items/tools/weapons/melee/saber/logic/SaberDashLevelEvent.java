@@ -22,8 +22,8 @@ public class SaberDashLevelEvent extends MobDashLevelEvent {
     public SaberDashLevelEvent() {
     }
 
-    public SaberDashLevelEvent(Mob owner, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage) {
-        super(owner, seed, dirX, dirY, distance, animTime, damage);
+    public SaberDashLevelEvent(Mob owner, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage, float resilienceGain) {
+        super(owner, seed, dirX, dirY, distance, animTime, damage, resilienceGain);
     }
 
     @Override

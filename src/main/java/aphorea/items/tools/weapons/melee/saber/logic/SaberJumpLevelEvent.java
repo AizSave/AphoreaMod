@@ -29,13 +29,14 @@ public class SaberJumpLevelEvent extends MobAbilityLevelEvent {
     protected int lastProcessTime;
     protected int animTime;
     protected GameDamage damage;
+    protected float resilienceGain;
     protected MobHitCooldowns hitCooldowns;
     protected HudDrawElement hudDrawElement;
 
     public SaberJumpLevelEvent() {
     }
 
-    public SaberJumpLevelEvent(Mob owner, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage) {
+    public SaberJumpLevelEvent(Mob owner, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage, float resilienceGain) {
         super(owner, new GameRandom(seed));
         this.initialX = owner.x;
         this.initialY = owner.y;
@@ -45,6 +46,7 @@ public class SaberJumpLevelEvent extends MobAbilityLevelEvent {
         this.startTime = owner.getTime();
         this.animTime = animTime;
         this.damage = damage;
+        this.resilienceGain = resilienceGain;
     }
 
     @Override
@@ -63,6 +65,7 @@ public class SaberJumpLevelEvent extends MobAbilityLevelEvent {
         writer.putNextLong(this.startTime);
         writer.putNextInt(this.lastProcessTime);
         writer.putNextInt(this.animTime);
+        writer.putNextFloat(this.resilienceGain);
         if (this.damage != null) {
             writer.putNextBoolean(true);
             this.damage.writePacket(writer);
@@ -83,6 +86,7 @@ public class SaberJumpLevelEvent extends MobAbilityLevelEvent {
         this.startTime = reader.getNextLong();
         this.lastProcessTime = reader.getNextInt();
         this.animTime = reader.getNextInt();
+        this.resilienceGain = reader.getNextFloat();
         if (reader.getNextBoolean()) {
             this.damage = GameDamage.fromReader(reader);
         }

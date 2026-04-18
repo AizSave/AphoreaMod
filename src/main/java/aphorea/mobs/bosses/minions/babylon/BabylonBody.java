@@ -5,6 +5,7 @@ import necesse.engine.gameLoop.tickManager.TicksPerSecond;
 import necesse.engine.localization.message.GameMessage;
 import necesse.engine.localization.message.StaticMessage;
 import necesse.engine.modifiers.ModifierValue;
+import necesse.engine.network.server.ServerClient;
 import necesse.engine.util.GameMath;
 import necesse.engine.util.GameRandom;
 import necesse.entity.mobs.*;
@@ -44,7 +45,8 @@ public class BabylonBody extends BossWormMobBody<BabylonHead, BabylonBody> {
         super.init();
     }
 
-    public GameDamage getCollisionDamage(Mob target) {
+    @Override
+    public GameDamage getCollisionDamage(Mob target, boolean fromPacket, ServerClient packetSubmitter) {
         return BabylonHead.bodyCollisionDamage;
     }
 
@@ -82,8 +84,8 @@ public class BabylonBody extends BossWormMobBody<BabylonHead, BabylonBody> {
             if (this.next != null) {
                 Point2D.Float dir = new Point2D.Float(this.next.x - (float) x, this.next.y - this.next.height - ((float) y - this.height));
                 float angle = GameMath.fixAngle(GameMath.getAngle(dir));
-                final MobDrawable drawOptions = WormMobHead.getAngledDrawable(new GameSprite(BabylonHead.texture, 0, this.spriteY, 224), null, light.minLevelCopy(100.0F), (int) this.height, angle, drawX, drawY, 130);
-                MobDrawable drawOptionsShadow = WormMobHead.getAngledDrawable(new GameSprite(BabylonHead.texture_shadow, 0, this.spriteY, 224), null, light, (int) this.height, angle, drawX, drawY + 40, 130);
+                final MobDrawable drawOptions = WormMobHead.getAngledDrawable(this, new GameSprite(BabylonHead.texture, 0, this.spriteY, 224), null, light.minLevelCopy(100.0F), (int) this.height, angle, drawX, drawY, 130, perspective);
+                MobDrawable drawOptionsShadow = WormMobHead.getAngledDrawable(this, new GameSprite(BabylonHead.texture_shadow, 0, this.spriteY, 224), null, light, (int) this.height, angle, drawX, drawY + 40, 130, perspective);
                 topList.add(new MobDrawable() {
                     public void draw(TickManager tickManager) {
                         drawOptions.draw(tickManager);

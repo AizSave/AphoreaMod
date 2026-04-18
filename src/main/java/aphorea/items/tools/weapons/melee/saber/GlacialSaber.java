@@ -77,14 +77,13 @@ public class GlacialSaber extends AphSaberToolItem {
     @Override
     public InventoryItem onAttack(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int animAttack, int seed, GNDItemMap mapContent) {
         if (!attackerMob.isPlayer && this.canDash(attackerMob)) {
-            int animTime = (int) ((float) this.getChargeAnimTime(item, attackerMob));
+            int animTime = (int) ((float) this.getChargeAnimTime(item));
             mapContent.setBoolean("charging", true);
-            attackerMob.startAttackHandler((new SaberDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed)));
+            attackerMob.startAttackHandler((new SaberDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed, x, y)));
         } else {
-            int animTime = (int) ((float) this.getChargeAnimTime(item, attackerMob));
+            int animTime = (int) ((float) this.getChargeAnimTime(item));
             item.getGndData().setBoolean("charging", false);
-            attackerMob.startAttackHandler((new GlacialSaberAttackHandler(attackerMob, slot, item, this, animTime, isAuto, seed)));
-
+            attackerMob.startAttackHandler((new GlacialSaberAttackHandler(attackerMob, slot, item, this, animTime, isAuto, seed, x, y)));
         }
         return item;
     }
@@ -123,8 +122,8 @@ public class GlacialSaber extends AphSaberToolItem {
         public boolean endedByInteract;
         public boolean isAuto;
 
-        public GlacialSaberAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberToolItem toolItem, int chargeTime, boolean isAuto, int seed) {
-            super(attackerMob, slot, 20);
+        public GlacialSaberAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberToolItem toolItem, int chargeTime, boolean isAuto, int seed, int startTargetX, int startTargetY) {
+            super(attackerMob, slot, 20, startTargetX, startTargetY);
             this.item = item;
             this.toolItem = toolItem;
             this.chargeTime = chargeTime;

@@ -118,7 +118,7 @@ public abstract class AphDaggerToolItem extends SpearToolItem implements ItemInt
 
     @Override
     public InventoryItem onLevelInteract(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int seed, GNDItemMap mapContent) {
-        attackerMob.startAttackHandler((new DaggerSecondaryAttackHandler(attackerMob, slot, item, this, getAttackAnimTime(item, attackerMob) / 2, seed)).startFromInteract());
+        attackerMob.startAttackHandler((new DaggerSecondaryAttackHandler(attackerMob, slot, item, this, getAttackAnimTime(item, attackerMob) / 2, seed, x, y)).startFromInteract());
         return item;
     }
 

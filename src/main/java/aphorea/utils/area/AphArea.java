@@ -35,6 +35,7 @@ public class AphArea {
 
     public GameDamage areaDamage;
     public int areaHealing;
+    public float resilienceGain;
     public String[] buffs;
     public String[] debuffs;
 
@@ -45,6 +46,8 @@ public class AphArea {
     public boolean ignoreLight = true;
 
     ParticleTypeSwitcher particleTypeSwitcher = new ParticleTypeSwitcher(Particle.GType.CRITICAL, Particle.GType.IMPORTANT_COSMETIC, Particle.GType.COSMETIC);
+
+    public boolean hasGainedResilience = false;
 
     public AphArea(float range, Color... colors) {
         this.range = range;
@@ -75,6 +78,12 @@ public class AphArea {
     public AphArea setHealingArea(int healing) {
         this.areaTypes.add(AphAreaType.HEALING);
         this.areaHealing = healing;
+
+        return this;
+    }
+
+    public AphArea setResilienceGain(float resilienceGain) {
+        this.resilienceGain = resilienceGain;
 
         return this;
     }
@@ -146,6 +155,10 @@ public class AphArea {
 
     public void applyDamage(Mob attacker, @NotNull Mob target) {
         target.isServerHit(areaDamage, target.x - attacker.x, target.y - attacker.y, 0, attacker);
+        if (!this.hasGainedResilience && target.canGiveResilience(attacker)) {
+            attacker.addResilience(this.resilienceGain);
+            this.hasGainedResilience = true;
+        }
     }
 
     public boolean isHealingArea() {

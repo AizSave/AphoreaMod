@@ -31,8 +31,8 @@ public class DaggerSecondaryAttackHandler extends MousePositionAttackHandler {
     public boolean endedByInteract;
     protected int endAttackBuffer;
 
-    public DaggerSecondaryAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphDaggerToolItem toolItem, int chargeTime, int seed) {
-        super(attackerMob, slot, 20);
+    public DaggerSecondaryAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphDaggerToolItem toolItem, int chargeTime, int seed, int startTargetX, int startTargetY) {
+        super(attackerMob, slot, 20, startTargetX, startTargetY);
         this.item = item;
         this.toolItem = toolItem;
         this.seed = seed;

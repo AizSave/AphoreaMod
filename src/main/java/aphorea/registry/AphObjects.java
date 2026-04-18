@@ -65,7 +65,7 @@ public class AphObjects {
 
     public static void surfaceObjects() {
         ObjectRegistry.registerObject("infectedgrass", new InfectedGrassObject(), -1.0F, true);
-        ObjectRegistry.registerObject("infectedsapling", new AphSaplingObject("infectedsapling", "infectedtree", 900, 1800, true, 50, 340F, 0.6F, "infectedgrasstile"), 10.0F, true);
+        ObjectRegistry.registerObject("infectedsapling", new AphSaplingObject("infectedsapling", AphColors.spinel, "infectedtree", 900, 1800, true, 50, 340F, 0.6F, "infectedgrasstile"), 10.0F, true);
         ObjectRegistry.registerObject("infectedtree", new AphTreeObject("infectedtree", "infectedlog", "infectedsapling", AphColors.infected_dark, 45, 60, 110, "infectedleaves", 100, 340F, 0.6F), 0.0F, false);
     }
 

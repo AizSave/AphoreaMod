@@ -42,8 +42,8 @@ public class SaberDashAttackHandler extends MousePositionAttackHandler {
     protected int endAttackBuffer;
     protected HudDrawElement hudDrawElement;
 
-    public SaberDashAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberToolItem saberItem, int chargeTime, Color particleColors, int seed) {
-        super(attackerMob, slot, 20);
+    public SaberDashAttackHandler(ItemAttackerMob attackerMob, ItemAttackSlot slot, InventoryItem item, AphSaberToolItem saberItem, int chargeTime, Color particleColors, int seed, int startTargetX, int startTargetY) {
+        super(attackerMob, slot, 20, startTargetX, startTargetY);
         this.item = item;
         this.saberItem = saberItem;
         this.chargeTime = chargeTime;
@@ -161,9 +161,9 @@ public class SaberDashAttackHandler extends MousePositionAttackHandler {
             chargePercent = Math.min(chargePercent, 1.0F);
             LevelEvent event;
             if (attackerMob.buffManager.hasBuff("ninjascarf") && !attackerMob.getLevel().isTrialRoom) {
-                event = new SaberJumpLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.saberItem.getAttackDamage(this.item).modDamage(saberItem.getDashDamageMultiplier(item)));
+                event = new SaberJumpLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.saberItem.getAttackDamage(this.item).modDamage(saberItem.getDashDamageMultiplier(item)), this.saberItem.getResilienceGain(this.item));
             } else {
-                event = new SaberDashLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.saberItem.getAttackDamage(this.item).modDamage(saberItem.getDashDamageMultiplier(item)));
+                event = new SaberDashLevelEvent(this.attackerMob, this.seed, dir.x, dir.y, this.getChargeDistance(chargePercent), (int) (200.0F * chargePercent), this.saberItem.getAttackDamage(this.item).modDamage(saberItem.getDashDamageMultiplier(item)), this.saberItem.getResilienceGain(this.item));
             }
             this.attackerMob.addAndSendAttackerLevelEvent(event);
             this.attackerMob.buffManager.addBuff(new ActiveBuff(AphBuffs.SABER_DASH_COOLDOWN, this.attackerMob, 3.0F, null), this.attackerMob.isServer());

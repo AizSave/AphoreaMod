@@ -21,8 +21,8 @@ public class RapierDashLevelEvent extends MobDashLevelEvent {
     public RapierDashLevelEvent() {
     }
 
-    public RapierDashLevelEvent(Mob owner, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage) {
-        super(owner, seed, dirX, dirY, distance, animTime, damage);
+    public RapierDashLevelEvent(Mob owner, int seed, float dirX, float dirY, float distance, int animTime, GameDamage damage, float resilienceGain) {
+        super(owner, seed, dirX, dirY, distance, animTime, damage, resilienceGain);
     }
 
     @Override

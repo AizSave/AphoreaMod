@@ -103,7 +103,7 @@ abstract public class AphSaberToolItem extends AphSwordToolItem implements ItemI
         }
     }
 
-    public int getChargeAnimTime(InventoryItem item, ItemAttackerMob attackerMob) {
+    public int getChargeAnimTime(InventoryItem item) {
         GNDItemMap gndData = item.getGndData();
         return gndData.hasKey("chargeAnimTime") ? gndData.getInt("chargeAnimTime") : this.chargeAnimTime.getValue(this.getUpgradeTier(item));
     }
@@ -111,13 +111,13 @@ abstract public class AphSaberToolItem extends AphSwordToolItem implements ItemI
     @Override
     public InventoryItem onAttack(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int animAttack, int seed, GNDItemMap mapContent) {
         if (!attackerMob.isPlayer && this.canDash(attackerMob)) {
-            int animTime = (int) ((float) this.getChargeAnimTime(item, attackerMob));
+            int animTime = (int) ((float) this.getChargeAnimTime(item));
             mapContent.setBoolean("charging", true);
-            attackerMob.startAttackHandler((new SaberDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed)));
+            attackerMob.startAttackHandler((new SaberDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed, x, y)));
         } else {
-            int animTime = (int) ((float) this.getChargeAnimTime(item, attackerMob));
+            int animTime = (int) ((float) this.getChargeAnimTime(item));
             item.getGndData().setBoolean("charging", false);
-            attackerMob.startAttackHandler((new SaberAttackHandler(attackerMob, slot, item, this, animTime, isAuto, seed)));
+            attackerMob.startAttackHandler((new SaberAttackHandler(attackerMob, slot, item, this, animTime, isAuto, seed, x, y)));
 
         }
         return item;
@@ -166,9 +166,9 @@ abstract public class AphSaberToolItem extends AphSwordToolItem implements ItemI
 
     @Override
     public InventoryItem onLevelInteract(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int seed, GNDItemMap mapContent) {
-        int animTime = (int) ((float) this.getChargeAnimTime(item, attackerMob));
+        int animTime = (int) ((float) this.getChargeAnimTime(item));
         mapContent.setBoolean("charging", true);
-        attackerMob.startAttackHandler((new SaberDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed)).startFromInteract());
+        attackerMob.startAttackHandler((new SaberDashAttackHandler(attackerMob, slot, item, this, animTime, AphColors.lighter_gray, seed, x, y)).startFromInteract());
         return item;
     }
 

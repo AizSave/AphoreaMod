@@ -126,9 +126,7 @@ public class RunicVultureHatchling extends RunicFlyingAttackingFollowingMob {
 
         float rotate = this.dx / 10.0F;
         DrawOptions options = Textures.vultureHatchling.initDraw().sprite(sprite, 0, 64).light(light).mirror(dir == 0, false).rotate(rotate, 32, 32).pos(drawX, drawY);
-        topList.add((tm) -> {
-            options.draw();
-        });
+        topList.add((tm) -> options.draw());
         this.addShadowDrawables(tileList, level, x, y, light, camera);
     }
 

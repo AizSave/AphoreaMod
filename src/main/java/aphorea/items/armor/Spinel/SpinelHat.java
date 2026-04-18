@@ -11,6 +11,7 @@ import necesse.gfx.drawOptions.DrawOptions;
 import necesse.gfx.gameTexture.GameTexture;
 import necesse.inventory.InventoryItem;
 import necesse.inventory.item.armorItem.ArmorModifiers;
+import necesse.level.maps.Level;
 import necesse.level.maps.light.GameLight;
 
 import java.awt.*;
@@ -22,7 +23,7 @@ public class SpinelHat extends AphSetHelmetArmorItem {
     }
 
     @Override
-    public DrawOptions getArmorDrawOptions(InventoryItem item, necesse.level.maps.Level level, PlayerMob player, InventoryItem headItem, InventoryItem chestItem, InventoryItem feetItem, int spriteX, int spriteY, int spriteRes, int drawX, int drawY, int width, int height, boolean mirrorX, boolean mirrorY, GameLight light, float alpha, MaskShaderOptions mask) {
+    public DrawOptions getArmorDrawOptions(InventoryItem item, Level level, PlayerMob player, InventoryItem headItem, InventoryItem chestItem, InventoryItem feetItem, int spriteX, int spriteY, int spriteRes, int drawX, int drawY, int width, int height, boolean mirrorX, boolean mirrorY, GameLight light, boolean hasGlowEffect, int glowHash, float alpha, MaskShaderOptions mask) {
         GameTexture armorTexture = this.getArmorTexture(item, level, player, headItem, chestItem, feetItem);
         Color col = this.getDrawColor(item, player);
         return armorTexture.initDraw().sprite(spriteX, spriteY, spriteRes + 32).colorLight(col, light).alpha(alpha).size(width + 32, height + 32).mirror(mirrorX, mirrorY).addMaskShader(mask).pos(drawX - 16, drawY - 16);

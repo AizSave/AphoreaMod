@@ -18,6 +18,7 @@ import necesse.inventory.recipe.IngredientUser;
 import necesse.level.maps.Level;
 
 import java.util.Collection;
+import java.util.function.Predicate;
 
 abstract public class AphBackpack extends PouchItem {
     public AphBackpack() {
@@ -131,10 +132,9 @@ abstract public class AphBackpack extends PouchItem {
     }
 
     @Override
-    public int removeInventoryAmount(Level level, PlayerMob player, final InventoryItem item, Inventory inventory, int inventorySlot, Ingredient ingredient, int amount, Collection<InventoryItemsRemoved> collect) {
-        return canBeUsedForCrafting(item) ? super.removeInventoryAmount(level, player, item, inventory, inventorySlot, ingredient, amount, collect) : 0;
+    public int removeInventoryAmount(Level level, PlayerMob player, InventoryItem item, Inventory inventory, int inventorySlot, Ingredient ingredient, Predicate<Item> itemFilter, int amount, Collection<InventoryItemsRemoved> collect) {
+        return canBeUsedForCrafting(item) ? super.removeInventoryAmount(level, player, item, inventory, inventorySlot, ingredient, itemFilter, amount, collect) : 0;
     }
-
 
     @Override
     public int getStackSize() {

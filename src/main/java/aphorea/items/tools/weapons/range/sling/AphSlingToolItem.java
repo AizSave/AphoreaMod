@@ -98,7 +98,7 @@ abstract public class AphSlingToolItem extends ProjectileToolItem {
     @Override
     public InventoryItem onAttack(Level level, int x, int y, ItemAttackerMob attackerMob, int attackHeight, InventoryItem item, ItemAttackSlot slot, int animAttack, int seed, GNDItemMap mapContent) {
         int animTime = this.getAttackAnimTime(item, attackerMob);
-        attackerMob.startAttackHandler(new SlingAttackHandler(attackerMob, slot, item, this, animTime, seed));
+        attackerMob.startAttackHandler(new SlingAttackHandler(attackerMob, slot, item, this, animTime, seed, x, y));
         return item;
     }
 
